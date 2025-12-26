@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TinyTab - Fun Learning for Kids!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+    <style>
+        :root {
+            --coral: #FF6B6B;
+            --coral-dark: #E85555;
+            --teal: #4ECDC4;
+            --teal-dark: #3DB8B0;
+            --yellow: #FFE66D;
+            --yellow-dark: #E6CF5A;
+            --mint: #95E1D3;
+            --purple: #A78BFA;
+            --pink: #F472B6;
+            --orange: #FB923C;
+            --sky: #38BDF8;
+            --bg-gradient: linear-gradient(135deg, #FFF5E6 0%, #FFE4E6 50%, #E0F2FE 100%);
+            --card-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            --btn-shadow: 0 6px 0 rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-container {
+            max-width: 100%;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Floating decorations */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            opacity: 0.15;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .floating-shape:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .floating-shape:nth-child(2) { top: 20%; right: 10%; animation-delay: -3s; }
+        .floating-shape:nth-child(3) { bottom: 30%; left: 15%; animation-delay: -6s; }
+        .floating-shape:nth-child(4) { bottom: 20%; right: 20%; animation-delay: -9s; }
+        .floating-shape:nth-child(5) { top: 50%; left: 50%; animation-delay: -12s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(20px) rotate(-5deg); }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--coral) 0%, var(--pink) 100%);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+        }
+
+        .logo-text {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+
+        .points-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+        }
+
+        .points-star {
+            font-size: 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .points-value {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--coral);
+        }
+
+        /* Navigation */
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 82px;
+            z-index: 99;
+        }
+
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+            min-width: 80px;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+        }
+
+        .nav-btn.active {
+            background: var(--teal);
+            color: white;
+        }
+
+        .nav-btn .icon {
+            font-size: 24px;
+        }
+
+        .nav-btn .label {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* Main Content */
+        .main-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        /* Home Dashboard */
+        .dashboard {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .mascot-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            background: white;
+            border-radius: 32px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .mascot {
+            font-size: 120px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .mascot:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .mascot-speech {
+            background: var(--yellow);
+            padding: 16px 28px;
+            border-radius: 24px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #5D4E37;
+            margin-top: 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+        }
+
+        .mascot-speech::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 15px solid var(--yellow);
+        }
+
+        /* Module Cards */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--card-shadow);
+            border: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+        }
+
+        .module-card.alphabet::before { background: var(--coral); }
+        .module-card.numbers::before { background: var(--teal); }
+        .module-card.shapes::before { background: var(--purple); }
+
+        .module-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+        }
+
+        .module-card:active {
+            transform: translateY(-4px) scale(1);
+        }
+
+        .module-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .module-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .module-card.alphabet .module-title { color: var(--coral); }
+        .module-card.numbers .module-title { color: var(--teal); }
+        .module-card.shapes .module-title { color: var(--purple); }
+
+        .module-desc {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 16px;
+        }
+
+        .module-progress {
+            background: #EEE;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .module-progress-bar {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.5s;
+        }
+
+        .module-card.alphabet .module-progress-bar { background: var(--coral); }
+        .module-card.numbers .module-progress-bar { background: var(--teal); }
+        .module-card.shapes .module-progress-bar { background: var(--purple); }
+
+        .module-progress-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: #999;
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        /* Learning View */
+        .learning-view {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+            transition: all 0.2s;
+            width: fit-content;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+        }
+
+        /* Item Selector */
+        .item-selector {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .selector-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 12px;
+        }
+
+        .item-btn {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 16px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .item-btn.completed::after {
+            content: '⭐';
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            font-size: 20px;
+        }
+
+        .item-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 0 rgba(0,0,0,0.15);
+        }
+
+        .item-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+        }
+
+        .item-btn.selected {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 4px var(--yellow), 0 8px 0 rgba(0,0,0,0.15);
+        }
+
+        /* Practice Area */
+        .practice-area {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .practice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .current-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .item-display {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 80px;
+            font-weight: 700;
+            color: var(--coral);
+            line-height: 1;
+        }
+
+        .item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .item-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .item-hint {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .sound-btn {
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 50%;
+            background: var(--teal);
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--teal-dark);
+            transition: all 0.2s;
+        }
+
+        .sound-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 var(--teal-dark);
+        }
+
+        .sound-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--teal-dark);
+        }
+
+        /* Canvas Container */
+        .canvas-container {
+            position: relative;
+            background: #FAFAFA;
+            border-radius: 24px;
+            border: 4px dashed #DDD;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .canvas-guide {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 300px;
+            font-weight: 700;
+            color: rgba(0,0,0,0.06);
+            pointer-events: none;
+            user-select: none;
+            line-height: 1;
+        }
+
+        .canvas-guide.dotted {
+            color: transparent;
+            -webkit-text-stroke: 3px rgba(0,0,0,0.15);
+            text-stroke: 3px rgba(0,0,0,0.15);
+        }
+
+        .drawing-canvas {
+            width: 100%;
+            height: 350px;
+            cursor: crosshair;
+        }
+
+        /* Canvas Controls */
+        .canvas-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 8px;
+        }
+
+        .color-btn {
+            width: 44px;
+            height: 44px;
+            border: 4px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+        }
+
+        .color-btn:hover, .color-btn.selected {
+            transform: scale(1.15);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .size-picker {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .size-btn {
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 12px;
+            background: #EEE;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .size-btn:hover, .size-btn.selected {
+            background: var(--yellow);
+        }
+
+        .size-dot {
+            background: #333;
+            border-radius: 50%;
+        }
+
+        .action-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 rgba(0,0,0,0.15);
+        }
+
+        .action-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+        }
+
+        .action-btn.clear {
+            background: #FF8A8A;
+            color: white;
+        }
+
+        .action-btn.undo {
+            background: #FFB74D;
+            color: white;
+        }
+
+        .action-btn.submit {
+            background: var(--teal);
+            color: white;
+            font-size: 20px;
+            padding: 16px 32px;
+        }
+
+        /* Game Modes */
+        .game-modes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .mode-btn {
+            padding: 20px;
+            border: none;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+        }
+
+        .mode-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 0 rgba(0,0,0,0.15);
+        }
+
+        .mode-btn.practice {
+            background: var(--mint);
+            color: #2D5A4D;
+        }
+
+        .mode-btn.challenge {
+            background: var(--orange);
+            color: white;
+        }
+
+        .mode-btn.quiz {
+            background: var(--purple);
+            color: white;
+        }
+
+        .mode-icon {
+            font-size: 40px;
+        }
+
+        /* Quiz Mode */
+        .quiz-container {
+            background: white;
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+
+        .quiz-question {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 32px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .quiz-option {
+            padding: 24px;
+            border: 4px solid #EEE;
+            border-radius: 20px;
+            background: white;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--teal);
+            transform: scale(1.05);
+        }
+
+        .quiz-option.correct {
+            background: var(--mint);
+            border-color: var(--teal);
+            animation: correct-pulse 0.5s;
+        }
+
+        .quiz-option.wrong {
+            background: #FFE0E0;
+            border-color: var(--coral);
+            animation: shake 0.5s;
+        }
+
+        @keyframes correct-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Celebration Modal */
+        .celebration-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .celebration-modal {
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .celebration-emoji {
+            font-size: 80px;
+            animation: bounce 1s infinite;
+        }
+
+        .celebration-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--coral);
+            margin: 20px 0;
+        }
+
+        .celebration-stars {
+            font-size: 48px;
+            margin: 16px 0;
+        }
+
+        .celebration-points {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--teal);
+            margin-bottom: 24px;
+        }
+
+        .celebration-btn {
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            background: var(--coral);
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--coral-dark);
+            transition: all 0.2s;
+        }
+
+        .celebration-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 var(--coral-dark);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            top: -20px;
+            animation: confetti-fall 3s linear forwards;
+            z-index: 1001;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                top: 100vh;
+                transform: rotate(720deg);
+            }
+        }
+
+        /* Settings Panel */
+        .settings-panel {
+            background: white;
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .settings-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--coral);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 2px solid #EEE;
+        }
+
+        .setting-label {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toggle-switch {
+            width: 64px;
+            height: 36px;
+            background: #DDD;
+            border-radius: 18px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: var(--teal);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            background: white;
+            border-radius: 50%;
+            top: 4px;
+            left: 4px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .toggle-switch.active::after {
+            left: 32px;
+        }
+
+        .difficulty-selector {
+            display: flex;
+            gap: 8px;
+        }
+
+        .difficulty-btn {
+            padding: 10px 20px;
+            border: 3px solid #DDD;
+            border-radius: 12px;
+            background: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .difficulty-btn.active {
+            border-color: var(--teal);
+            background: var(--mint);
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 24px;
+            border: none;
+            border-radius: 16px;
+            background: #FF8A8A;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: var(--coral);
+        }
+
+        /* Achievements Section */
+        .achievements {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            margin-top: 24px;
+        }
+
+        .achievements-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 16px;
+        }
+
+        .badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 16px;
+            background: #F5F5F5;
+            border-radius: 20px;
+            opacity: 0.5;
+            transition: all 0.3s;
+        }
+
+        .badge.earned {
+            opacity: 1;
+            background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 100%);
+            animation: badge-shine 2s infinite;
+        }
+
+        @keyframes badge-shine {
+            0%, 100% { box-shadow: 0 0 0 rgba(255, 230, 109, 0); }
+            50% { box-shadow: 0 0 20px rgba(255, 230, 109, 0.5); }
+        }
+
+        .badge-icon {
+            font-size: 48px;
+        }
+
+        .badge-name {
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* Streak Display */
+        .streak-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--orange) 0%, var(--coral) 100%);
+            padding: 8px 16px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            margin-left: 12px;
+        }
+
+        /* Timer */
+        .timer {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--coral);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .timer.warning {
+            color: var(--orange);
+            animation: pulse 0.5s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header {
+                padding: 12px 16px;
+            }
+
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 22px;
+            }
+
+            .logo-text {
+                font-size: 22px;
+            }
+
+            .points-display {
+                padding: 8px 14px;
+            }
+
+            .points-value {
+                font-size: 18px;
+            }
+
+            .nav-bar {
+                gap: 8px;
+                padding: 12px;
+                top: 64px;
+            }
+
+            .nav-btn {
+                padding: 10px 14px;
+                min-width: 60px;
+            }
+
+            .nav-btn .icon {
+                font-size: 20px;
+            }
+
+            .nav-btn .label {
+                font-size: 12px;
+            }
+
+            .mascot {
+                font-size: 80px;
+            }
+
+            .mascot-speech {
+                font-size: 16px;
+                padding: 12px 20px;
+            }
+
+            .module-card {
+                padding: 20px;
+            }
+
+            .module-icon {
+                font-size: 48px;
+            }
+
+            .module-title {
+                font-size: 22px;
+            }
+
+            .item-display {
+                font-size: 60px;
+            }
+
+            .canvas-guide {
+                font-size: 200px;
+            }
+
+            .drawing-canvas {
+                height: 280px;
+            }
+
+            .items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
+                gap: 8px;
+            }
+
+            .item-btn {
+                font-size: 22px;
+                border-radius: 12px;
+            }
+        }
+
+        /* Hide screen for confirmation dialog */
+        .confirm-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .confirm-modal {
+            background: white;
+            border-radius: 28px;
+            padding: 32px;
+            max-width: 90%;
+            width: 380px;
+            text-align: center;
+        }
+
+        .confirm-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--coral);
+            margin-bottom: 16px;
+        }
+
+        .confirm-text {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .confirm-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .confirm-btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .confirm-btn.cancel {
+            background: #EEE;
+            color: #666;
+        }
+
+        .confirm-btn.confirm {
+            background: var(--coral);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef, useCallback, createContext, useContext } = React;
+
+        // Sound Manager
+        const createSoundManager = () => {
+            const sounds = {};
+            let soundEnabled = true;
+            let musicEnabled = true;
+            let bgMusic = null;
+
+            const soundUrls = {
+                pop: 'https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3',
+                success: 'https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3',
+                star: 'https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3',
+                wrong: 'https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3',
+                click: 'https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3',
+            };
+
+            const init = () => {
+                Object.entries(soundUrls).forEach(([name, url]) => {
+                    sounds[name] = new Howl({
+                        src: [url],
+                        volume: 0.5,
+                        preload: true
+                    });
+                });
+            };
+
+            const play = (name) => {
+                if (soundEnabled && sounds[name]) {
+                    sounds[name].play();
+                }
+            };
+
+            const setSoundEnabled = (enabled) => {
+                soundEnabled = enabled;
+            };
+
+            const setMusicEnabled = (enabled) => {
+                musicEnabled = enabled;
+            };
+
+            return { init, play, setSoundEnabled, setMusicEnabled };
+        };
+
+        const soundManager = createSoundManager();
+
+        // Speech synthesis for pronunciation
+        const speak = (text) => {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.8;
+                utterance.pitch = 1.2;
+                speechSynthesis.speak(utterance);
+            }
+        };
+
+        // App Context
+        const AppContext = createContext();
+
+        const AppProvider = ({ children }) => {
+            const [state, setState] = useState(() => {
+                const saved = localStorage.getItem('tinytab_progress');
+                return saved ? JSON.parse(saved) : {
+                    points: 0,
+                    streak: 0,
+                    completedAlphabets: [],
+                    completedNumbers: [],
+                    completedShapes: [],
+                    badges: [],
+                    difficulty: 'easy',
+                    soundEnabled: true,
+                    musicEnabled: false,
+                    lastVisit: null
+                };
+            });
+
+            useEffect(() => {
+                localStorage.setItem('tinytab_progress', JSON.stringify(state));
+            }, [state]);
+
+            useEffect(() => {
+                soundManager.init();
+            }, []);
+
+            const addPoints = (points) => {
+                const multiplier = state.difficulty === 'easy' ? 1 : state.difficulty === 'medium' ? 2 : 3;
+                setState(prev => ({
+                    ...prev,
+                    points: prev.points + (points * multiplier),
+                    streak: prev.streak + 1
+                }));
+                soundManager.play('star');
+            };
+
+            const resetStreak = () => {
+                setState(prev => ({ ...prev, streak: 0 }));
+            };
+
+            const markComplete = (type, item) => {
+                const key = `completed${type}`;
+                if (!state[key].includes(item)) {
+                    setState(prev => ({
+                        ...prev,
+                        [key]: [...prev[key], item]
+                    }));
+                }
+            };
+
+            const checkBadges = () => {
+                const newBadges = [];
+                if (state.completedAlphabets.length >= 26 && !state.badges.includes('alphabet_master')) {
+                    newBadges.push('alphabet_master');
+                }
+                if (state.completedNumbers.length >= 10 && !state.badges.includes('number_ninja')) {
+                    newBadges.push('number_ninja');
+                }
+                if (state.completedShapes.length >= 5 && !state.badges.includes('shape_star')) {
+                    newBadges.push('shape_star');
+                }
+                if (state.streak >= 10 && !state.badges.includes('streak_champion')) {
+                    newBadges.push('streak_champion');
+                }
+                if (newBadges.length > 0) {
+                    setState(prev => ({
+                        ...prev,
+                        badges: [...prev.badges, ...newBadges]
+                    }));
+                }
+                return newBadges;
+            };
+
+            const resetProgress = () => {
+                setState({
+                    points: 0,
+                    streak: 0,
+                    completedAlphabets: [],
+                    completedNumbers: [],
+                    completedShapes: [],
+                    badges: [],
+                    difficulty: 'easy',
+                    soundEnabled: true,
+                    musicEnabled: false,
+                    lastVisit: null
+                });
+            };
+
+            const updateSettings = (key, value) => {
+                setState(prev => ({ ...prev, [key]: value }));
+                if (key === 'soundEnabled') {
+                    soundManager.setSoundEnabled(value);
+                }
+                if (key === 'musicEnabled') {
+                    soundManager.setMusicEnabled(value);
+                }
+            };
+
+            return (
+                <AppContext.Provider value={{
+                    state,
+                    addPoints,
+                    resetStreak,
+                    markComplete,
+                    checkBadges,
+                    resetProgress,
+                    updateSettings
+                }}>
+                    {children}
+                </AppContext.Provider>
+            );
+        };
+
+        const useApp = () => useContext(AppContext);
+
+        // Floating Shapes Background
+        const FloatingShapes = () => (
+            <div className="floating-shapes">
+                <div className="floating-shape" style={{ fontSize: '80px' }}>⭐</div>
+                <div className="floating-shape" style={{ fontSize: '60px' }}>🌈</div>
+                <div className="floating-shape" style={{ fontSize: '70px' }}>🎈</div>
+                <div className="floating-shape" style={{ fontSize: '50px' }}>✨</div>
+                <div className="floating-shape" style={{ fontSize: '65px' }}>🦋</div>
+            </div>
+        );
+
+        // Header Component
+        const Header = () => {
+            const { state } = useApp();
+            return (
+                <header className="header">
+                    <div className="logo">
+                        <div className="logo-icon">🐼</div>
+                        <span className="logo-text">TinyTab</span>
+                    </div>
+                    <div className="points-display">
+                        <span className="points-star">⭐</span>
+                        <span className="points-value">{state.points}</span>
+                        {state.streak >= 3 && (
+                            <div className="streak-display">
+                                🔥 {state.streak}
+                            </div>
+                        )}
+                    </div>
+                </header>
+            );
+        };
+
+        // Navigation
+        const Navigation = ({ currentView, setCurrentView }) => {
+            const navItems = [
+                { id: 'home', icon: '🏠', label: 'Home' },
+                { id: 'learn', icon: '📚', label: 'Learn' },
+                { id: 'quiz', icon: '🎮', label: 'Quiz' },
+                { id: 'settings', icon: '⚙️', label: 'Settings' }
+            ];
+
+            return (
+                <nav className="nav-bar">
+                    {navItems.map(item => (
+                        <button
+                            key={item.id}
+                            className={`nav-btn ${currentView === item.id ? 'active' : ''}`}
+                            onClick={() => {
+                                soundManager.play('click');
+                                setCurrentView(item.id);
+                            }}
+                        >
+                            <span className="icon">{item.icon}</span>
+                            <span className="label">{item.label}</span>
+                        </button>
+                    ))}
+                </nav>
+            );
+        };
+
+        // Confetti Effect
+        const Confetti = ({ active }) => {
+            const [pieces, setPieces] = useState([]);
+
+            useEffect(() => {
+                if (active) {
+                    const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#95E1D3', '#A78BFA', '#F472B6'];
+                    const newPieces = Array.from({ length: 50 }, (_, i) => ({
+                        id: i,
+                        left: Math.random() * 100,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        delay: Math.random() * 0.5,
+                        shape: Math.random() > 0.5 ? 'circle' : 'square'
+                    }));
+                    setPieces(newPieces);
+                    setTimeout(() => setPieces([]), 3000);
+                }
+            }, [active]);
+
+            return pieces.map(piece => (
+                <div
+                    key={piece.id}
+                    className="confetti"
+                    style={{
+                        left: `${piece.left}%`,
+                        background: piece.color,
+                        borderRadius: piece.shape === 'circle' ? '50%' : '2px',
+                        animationDelay: `${piece.delay}s`
+                    }}
+                />
+            ));
+        };
+
+        // Celebration Modal
+        const CelebrationModal = ({ show, stars, points, onContinue }) => {
+            if (!show) return null;
+
+            const messages = [
+                "Amazing job! 🎉",
+                "You're a star! ⭐",
+                "Fantastic work! 🌟",
+                "Super duper! 🚀",
+                "Wonderful! 🎨"
+            ];
+
+            return (
+                <div className="celebration-overlay">
+                    <Confetti active={show} />
+                    <div className="celebration-modal">
+                        <div className="celebration-emoji">🎉</div>
+                        <div className="celebration-title">
+                            {messages[Math.floor(Math.random() * messages.length)]}
+                        </div>
+                        <div className="celebration-stars">
+                            {'⭐'.repeat(stars)}{'☆'.repeat(3 - stars)}
+                        </div>
+                        <div className="celebration-points">+{points} points!</div>
+                        <button className="celebration-btn" onClick={onContinue}>
+                            Continue ➡️
+                        </button>
+                    </div>
+                </div>
+            );
+        };
+
+        // Drawing Canvas Component
+        const DrawingCanvas = ({ guide, guideType }) => {
+            const canvasRef = useRef(null);
+            const [isDrawing, setIsDrawing] = useState(false);
+            const [paths, setPaths] = useState([]);
+            const [currentPath, setCurrentPath] = useState([]);
+            const [color, setColor] = useState('#FF6B6B');
+            const [brushSize, setBrushSize] = useState(8);
+
+            const colors = ['#FF6B6B', '#4ECDC4', '#A78BFA', '#F472B6', '#FB923C', '#333333'];
+            const sizes = [6, 10, 16];
+
+            const getCoords = (e) => {
+                const canvas = canvasRef.current;
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: (clientX - rect.left) * (canvas.width / rect.width),
+                    y: (clientY - rect.top) * (canvas.height / rect.height)
+                };
+            };
+
+            const startDrawing = (e) => {
+                e.preventDefault();
+                setIsDrawing(true);
+                const coords = getCoords(e);
+                setCurrentPath([{ ...coords, color, size: brushSize }]);
+            };
+
+            const draw = (e) => {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const coords = getCoords(e);
+                setCurrentPath(prev => [...prev, { ...coords, color, size: brushSize }]);
+            };
+
+            const stopDrawing = () => {
+                if (currentPath.length > 0) {
+                    setPaths(prev => [...prev, currentPath]);
+                    setCurrentPath([]);
+                }
+                setIsDrawing(false);
+            };
+
+            const clearCanvas = () => {
+                setPaths([]);
+                setCurrentPath([]);
+                soundManager.play('pop');
+            };
+
+            const undo = () => {
+                setPaths(prev => prev.slice(0, -1));
+                soundManager.play('click');
+            };
+
+            useEffect(() => {
+                const canvas = canvasRef.current;
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                const drawPath = (path) => {
+                    if (path.length < 2) return;
+                    ctx.beginPath();
+                    ctx.moveTo(path[0].x, path[0].y);
+                    ctx.strokeStyle = path[0].color;
+                    ctx.lineWidth = path[0].size;
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    for (let i = 1; i < path.length; i++) {
+                        ctx.lineTo(path[i].x, path[i].y);
+                    }
+                    ctx.stroke();
+                };
+
+                paths.forEach(drawPath);
+                if (currentPath.length > 0) {
+                    drawPath(currentPath);
+                }
+            }, [paths, currentPath]);
+
+            useEffect(() => {
+                setPaths([]);
+                setCurrentPath([]);
+            }, [guide]);
+
+            const hasDrawn = paths.length > 0 || currentPath.length > 0;
+
+            return (
+                <div>
+                    <div className="canvas-container">
+                        <div className={`canvas-guide ${guideType === 'dotted' ? 'dotted' : ''}`}>
+                            {guide}
+                        </div>
+                        <canvas
+                            ref={canvasRef}
+                            className="drawing-canvas"
+                            width={800}
+                            height={350}
+                            onMouseDown={startDrawing}
+                            onMouseMove={draw}
+                            onMouseUp={stopDrawing}
+                            onMouseLeave={stopDrawing}
+                            onTouchStart={startDrawing}
+                            onTouchMove={draw}
+                            onTouchEnd={stopDrawing}
+                        />
+                    </div>
+                    <div className="canvas-controls">
+                        <div className="color-picker">
+                            {colors.map(c => (
+                                <button
+                                    key={c}
+                                    className={`color-btn ${color === c ? 'selected' : ''}`}
+                                    style={{ background: c }}
+                                    onClick={() => {
+                                        setColor(c);
+                                        soundManager.play('click');
+                                    }}
+                                />
+                            ))}
+                        </div>
+                        <div className="size-picker">
+                            {sizes.map((s, i) => (
+                                <button
+                                    key={s}
+                                    className={`size-btn ${brushSize === s ? 'selected' : ''}`}
+                                    onClick={() => {
+                                        setBrushSize(s);
+                                        soundManager.play('click');
+                                    }}
+                                >
+                                    <div className="size-dot" style={{ width: s, height: s }} />
+                                </button>
+                            ))}
+                        </div>
+                        <button className="action-btn undo" onClick={undo}>
+                            ↩️ Undo
+                        </button>
+                        <button className="action-btn clear" onClick={clearCanvas}>
+                            🗑️ Clear
+                        </button>
+                    </div>
+                    {hasDrawn && (
+                        <div style={{ textAlign: 'center', marginTop: '16px' }}>
+                            <p style={{ fontSize: '16px', color: '#666', marginBottom: '8px' }}>
+                                Great drawing! Keep practicing! ✨
+                            </p>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        // Home Dashboard
+        const HomeDashboard = ({ setCurrentView, setSelectedModule }) => {
+            const { state } = useApp();
+            const [mascotMessage, setMascotMessage] = useState("Hi there! Let's learn together! 🌟");
+
+            const messages = [
+                "Hi there! Let's learn together! 🌟",
+                "You're doing amazing! Keep it up! 💪",
+                "Ready for some fun learning? 🎉",
+                "I believe in you! Let's go! 🚀",
+                "Learning is an adventure! 🌈"
+            ];
+
+            const handleMascotClick = () => {
+                soundManager.play('pop');
+                setMascotMessage(messages[Math.floor(Math.random() * messages.length)]);
+            };
+
+            const modules = [
+                {
+                    id: 'alphabet',
+                    icon: '🔤',
+                    title: 'Alphabets',
+                    desc: 'Learn A-Z uppercase and lowercase letters!',
+                    progress: Math.round((state.completedAlphabets.length / 52) * 100),
+                    total: 52,
+                    completed: state.completedAlphabets.length
+                },
+                {
+                    id: 'numbers',
+                    icon: '🔢',
+                    title: 'Numbers',
+                    desc: 'Count and write numbers 0-9!',
+                    progress: Math.round((state.completedNumbers.length / 10) * 100),
+                    total: 10,
+                    completed: state.completedNumbers.length
+                },
+                {
+                    id: 'shapes',
+                    icon: '🔷',
+                    title: 'Shapes',
+                    desc: 'Discover circles, squares, and more!',
+                    progress: Math.round((state.completedShapes.length / 5) * 100),
+                    total: 5,
+                    completed: state.completedShapes.length
+                }
+            ];
+
+            return (
+                <div className="dashboard">
+                    <div className="mascot-section">
+                        <div className="mascot" onClick={handleMascotClick}>🐼</div>
+                        <div className="mascot-speech">{mascotMessage}</div>
+                    </div>
+
+                    <div className="modules-grid">
+                        {modules.map(module => (
+                            <div
+                                key={module.id}
+                                className={`module-card ${module.id}`}
+                                onClick={() => {
+                                    soundManager.play('pop');
+                                    setSelectedModule(module.id);
+                                    setCurrentView('learn');
+                                }}
+                            >
+                                <div className="module-icon">{module.icon}</div>
+                                <div className="module-title">{module.title}</div>
+                                <div className="module-desc">{module.desc}</div>
+                                <div className="module-progress">
+                                    <div
+                                        className="module-progress-bar"
+                                        style={{ width: `${module.progress}%` }}
+                                    />
+                                </div>
+                                <div className="module-progress-text">
+                                    {module.completed}/{module.total} completed
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="achievements">
+                        <div className="achievements-title">🏆 Achievements</div>
+                        <div className="badges-grid">
+                            {[
+                                { id: 'alphabet_master', icon: '🔤', name: 'Alphabet Master' },
+                                { id: 'number_ninja', icon: '🔢', name: 'Number Ninja' },
+                                { id: 'shape_star', icon: '⭐', name: 'Shape Star' },
+                                { id: 'streak_champion', icon: '🔥', name: 'Streak Champion' }
+                            ].map(badge => (
+                                <div
+                                    key={badge.id}
+                                    className={`badge ${state.badges.includes(badge.id) ? 'earned' : ''}`}
+                                >
+                                    <div className="badge-icon">{badge.icon}</div>
+                                    <div className="badge-name">{badge.name}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Learning View
+        const LearningView = ({ module, setCurrentView }) => {
+            const { state, addPoints, markComplete, checkBadges } = useApp();
+            const [selectedItem, setSelectedItem] = useState(null);
+            const [showCelebration, setShowCelebration] = useState(false);
+            const [celebrationData, setCelebrationData] = useState({ stars: 0, points: 0 });
+            const [guideType, setGuideType] = useState('solid');
+
+            const getItems = () => {
+                switch (module) {
+                    case 'alphabet':
+                        return [
+                            ...Array.from({ length: 26 }, (_, i) => ({
+                                id: `upper_${String.fromCharCode(65 + i)}`,
+                                display: String.fromCharCode(65 + i),
+                                name: `Uppercase ${String.fromCharCode(65 + i)}`,
+                                hint: `Say: "${String.fromCharCode(65 + i)}"`,
+                                color: `hsl(${(i * 14) % 360}, 70%, 60%)`
+                            })),
+                            ...Array.from({ length: 26 }, (_, i) => ({
+                                id: `lower_${String.fromCharCode(97 + i)}`,
+                                display: String.fromCharCode(97 + i),
+                                name: `Lowercase ${String.fromCharCode(97 + i)}`,
+                                hint: `Say: "${String.fromCharCode(97 + i)}"`,
+                                color: `hsl(${(i * 14 + 180) % 360}, 70%, 60%)`
+                            }))
+                        ];
+                    case 'numbers':
+                        return Array.from({ length: 10 }, (_, i) => ({
+                            id: `num_${i}`,
+                            display: String(i),
+                            name: `Number ${i}`,
+                            hint: ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][i],
+                            color: `hsl(${i * 36}, 70%, 60%)`
+                        }));
+                    case 'shapes':
+                        return [
+                            { id: 'circle', display: '⚪', name: 'Circle', hint: 'Round like a ball!', color: '#FF6B6B' },
+                            { id: 'square', display: '⬜', name: 'Square', hint: 'Four equal sides!', color: '#4ECDC4' },
+                            { id: 'triangle', display: '🔺', name: 'Triangle', hint: 'Three sides!', color: '#FFE66D' },
+                            { id: 'rectangle', display: '▬', name: 'Rectangle', hint: 'Two long, two short!', color: '#A78BFA' },
+                            { id: 'star', display: '⭐', name: 'Star', hint: 'Twinkle twinkle!', color: '#F472B6' }
+                        ];
+                    default:
+                        return [];
+                }
+            };
+
+            const items = getItems();
+            const completedKey = `completed${module.charAt(0).toUpperCase() + module.slice(1)}s`;
+            const completedItems = state[completedKey] || [];
+
+            const handleItemSelect = (item) => {
+                setSelectedItem(item);
+                soundManager.play('pop');
+                speak(item.name);
+            };
+
+            const handleComplete = () => {
+                if (!selectedItem) return;
+                
+                const basePoints = state.difficulty === 'easy' ? 5 : state.difficulty === 'medium' ? 10 : 15;
+                const stars = Math.min(3, Math.floor(Math.random() * 2) + 2);
+                const points = basePoints * stars;
+
+                markComplete(module.charAt(0).toUpperCase() + module.slice(1) + 's', selectedItem.id);
+                addPoints(points);
+                
+                setCelebrationData({ stars, points });
+                setShowCelebration(true);
+                
+                setTimeout(() => {
+                    checkBadges();
+                }, 100);
+            };
+
+            const handleContinue = () => {
+                setShowCelebration(false);
+                const currentIndex = items.findIndex(i => i.id === selectedItem?.id);
+                if (currentIndex < items.length - 1) {
+                    setSelectedItem(items[currentIndex + 1]);
+                    speak(items[currentIndex + 1].name);
+                }
+            };
+
+            const getModuleTitle = () => {
+                switch (module) {
+                    case 'alphabet': return '🔤 Alphabets';
+                    case 'numbers': return '🔢 Numbers';
+                    case 'shapes': return '🔷 Shapes';
+                    default: return '';
+                }
+            };
+
+            return (
+                <div className="learning-view">
+                    <button className="back-btn" onClick={() => setCurrentView('home')}>
+                        ← Back
+                    </button>
+
+                    <div className="item-selector">
+                        <div className="selector-title">{getModuleTitle()}</div>
+                        <div className="items-grid">
+                            {items.map(item => (
+                                <button
+                                    key={item.id}
+                                    className={`item-btn ${selectedItem?.id === item.id ? 'selected' : ''} ${completedItems.includes(item.id) ? 'completed' : ''}`}
+                                    style={{ background: item.color, color: 'white' }}
+                                    onClick={() => handleItemSelect(item)}
+                                >
+                                    {item.display}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    {selectedItem && (
+                        <div className="practice-area">
+                            <div className="practice-header">
+                                <div className="current-item">
+                                    <div className="item-display" style={{ color: selectedItem.color }}>
+                                        {selectedItem.display}
+                                    </div>
+                                    <div className="item-info">
+                                        <div className="item-name">{selectedItem.name}</div>
+                                        <div className="item-hint">{selectedItem.hint}</div>
+                                    </div>
+                                </div>
+                                <button className="sound-btn" onClick={() => speak(selectedItem.name)}>
+                                    🔊
+                                </button>
+                            </div>
+
+                            <div style={{ marginBottom: '16px', display: 'flex', gap: '8px', justifyContent: 'center' }}>
+                                <button
+                                    className={`action-btn ${guideType === 'solid' ? 'submit' : ''}`}
+                                    onClick={() => setGuideType('solid')}
+                                    style={{ background: guideType === 'solid' ? '#4ECDC4' : '#EEE', color: guideType === 'solid' ? 'white' : '#666' }}
+                                >
+                                    Solid Guide
+                                </button>
+                                <button
+                                    className={`action-btn ${guideType === 'dotted' ? 'submit' : ''}`}
+                                    onClick={() => setGuideType('dotted')}
+                                    style={{ background: guideType === 'dotted' ? '#4ECDC4' : '#EEE', color: guideType === 'dotted' ? 'white' : '#666' }}
+                                >
+                                    Dotted Guide
+                                </button>
+                            </div>
+
+                            <DrawingCanvas guide={selectedItem.display} guideType={guideType} />
+
+                            <div style={{ textAlign: 'center', marginTop: '24px' }}>
+                                <button className="action-btn submit" onClick={handleComplete}>
+                                    ✅ I Did It!
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    <CelebrationModal
+                        show={showCelebration}
+                        stars={celebrationData.stars}
+                        points={celebrationData.points}
+                        onContinue={handleContinue}
+                    />
+                </div>
+            );
+        };
+
+        // Quiz View
+        const QuizView = ({ setCurrentView }) => {
+            const { state, addPoints, resetStreak } = useApp();
+            const [quizType, setQuizType] = useState(null);
+            const [question, setQuestion] = useState(null);
+            const [options, setOptions] = useState([]);
+            const [answered, setAnswered] = useState(null);
+            const [score, setScore] = useState(0);
+            const [questionCount, setQuestionCount] = useState(0);
+            const [showResult, setShowResult] = useState(false);
+            const [timer, setTimer] = useState(null);
+            const [timeLeft, setTimeLeft] = useState(10);
+
+            const generateQuestion = (type) => {
+                let q, opts, correct;
+                const rand = Math.random();
+
+                if (type === 'alphabet' || (type === 'mixed' && rand < 0.4)) {
+                    const isUpper = Math.random() > 0.5;
+                    const base = isUpper ? 65 : 97;
+                    const letter = String.fromCharCode(base + Math.floor(Math.random() * 26));
+                    correct = letter;
+                    q = `Find the letter "${letter}"`;
+                    opts = [letter];
+                    while (opts.length < 4) {
+                        const opt = String.fromCharCode(base + Math.floor(Math.random() * 26));
+                        if (!opts.includes(opt)) opts.push(opt);
+                    }
+                } else if (type === 'numbers' || (type === 'mixed' && rand < 0.7)) {
+                    const num = Math.floor(Math.random() * 10);
+                    correct = String(num);
+                    q = `Find the number ${num}`;
+                    opts = [String(num)];
+                    while (opts.length < 4) {
+                        const opt = String(Math.floor(Math.random() * 10));
+                        if (!opts.includes(opt)) opts.push(opt);
+                    }
+                } else {
+                    const shapes = ['⚪', '⬜', '🔺', '▬', '⭐'];
+                    const names = ['Circle', 'Square', 'Triangle', 'Rectangle', 'Star'];
+                    const idx = Math.floor(Math.random() * shapes.length);
+                    correct = shapes[idx];
+                    q = `Find the ${names[idx]}`;
+                    opts = [shapes[idx]];
+                    while (opts.length < 4) {
+                        const opt = shapes[Math.floor(Math.random() * shapes.length)];
+                        if (!opts.includes(opt)) opts.push(opt);
+                    }
+                }
+
+                opts.sort(() => Math.random() - 0.5);
+                setQuestion({ text: q, correct });
+                setOptions(opts);
+                setAnswered(null);
+                setTimeLeft(10);
+            };
+
+            useEffect(() => {
+                if (quizType && timeLeft > 0 && !answered) {
+                    const t = setTimeout(() => setTimeLeft(timeLeft - 1), 1000);
+                    return () => clearTimeout(t);
+                }
+                if (timeLeft === 0 && !answered) {
+                    handleAnswer(null);
+                }
+            }, [timeLeft, quizType, answered]);
+
+            const startQuiz = (type) => {
+                setQuizType(type);
+                setScore(0);
+                setQuestionCount(0);
+                setShowResult(false);
+                generateQuestion(type);
+            };
+
+            const handleAnswer = (opt) => {
+                setAnswered(opt);
+                if (opt === question.correct) {
+                    soundManager.play('success');
+                    setScore(prev => prev + 1);
+                    addPoints(10);
+                } else {
+                    soundManager.play('wrong');
+                    resetStreak();
+                }
+
+                setTimeout(() => {
+                    if (questionCount < 9) {
+                        setQuestionCount(prev => prev + 1);
+                        generateQuestion(quizType);
+                    } else {
+                        setShowResult(true);
+                    }
+                }, 1500);
+            };
+
+            if (!quizType) {
+                return (
+                    <div className="learning-view">
+                        <button className="back-btn" onClick={() => setCurrentView('home')}>
+                            ← Back
+                        </button>
+
+                        <div className="quiz-container">
+                            <h2 style={{ fontFamily: 'Fredoka', fontSize: '28px', marginBottom: '24px' }}>
+                                🎮 Choose Quiz Type
+                            </h2>
+                            <div className="game-modes">
+                                <button className="mode-btn practice" onClick={() => startQuiz('alphabet')}>
+                                    <span className="mode-icon">🔤</span>
+                                    <span>Alphabet Quiz</span>
+                                </button>
+                                <button className="mode-btn challenge" onClick={() => startQuiz('numbers')}>
+                                    <span className="mode-icon">🔢</span>
+                                    <span>Numbers Quiz</span>
+                                </button>
+                                <button className="mode-btn quiz" onClick={() => startQuiz('mixed')}>
+                                    <span className="mode-icon">🎯</span>
+                                    <span>Mixed Quiz</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            if (showResult) {
+                return (
+                    <div className="celebration-overlay">
+                        <Confetti active={true} />
+                        <div className="celebration-modal">
+                            <div className="celebration-emoji">
+                                {score >= 8 ? '🏆' : score >= 5 ? '🌟' : '💪'}
+                            </div>
+                            <div className="celebration-title">
+                                {score >= 8 ? 'Amazing!' : score >= 5 ? 'Great Job!' : 'Keep Trying!'}
+                            </div>
+                            <div style={{ fontSize: '48px', margin: '20px 0' }}>
+                                {score}/10
+                            </div>
+                            <div className="celebration-points">You earned {score * 10} points!</div>
+                            <button className="celebration-btn" onClick={() => setQuizType(null)}>
+                                Play Again 🔄
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="learning-view">
+                    <button className="back-btn" onClick={() => setQuizType(null)}>
+                        ← Back
+                    </button>
+
+                    <div className="quiz-container">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                            <div style={{ fontSize: '20px', fontWeight: '700' }}>
+                                Question {questionCount + 1}/10
+                            </div>
+                            <div className={`timer ${timeLeft <= 3 ? 'warning' : ''}`}>
+                                ⏱️ {timeLeft}s
+                            </div>
+                            <div style={{ fontSize: '20px', fontWeight: '700' }}>
+                                Score: {score}
+                            </div>
+                        </div>
+
+                        <div className="quiz-question">{question?.text}</div>
+
+                        <div className="quiz-options">
+                            {options.map((opt, i) => (
+                                <button
+                                    key={i}
+                                    className={`quiz-option ${answered === opt ? (opt === question.correct ? 'correct' : 'wrong') : ''} ${answered && opt === question.correct ? 'correct' : ''}`}
+                                    onClick={() => !answered && handleAnswer(opt)}
+                                    disabled={answered !== null}
+                                >
+                                    {opt}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Settings View
+        const SettingsView = ({ setCurrentView }) => {
+            const { state, updateSettings, resetProgress } = useApp();
+            const [showConfirm, setShowConfirm] = useState(false);
+
+            const handleReset = () => {
+                resetProgress();
+                setShowConfirm(false);
+                soundManager.play('pop');
+            };
+
+            return (
+                <div className="learning-view">
+                    <button className="back-btn" onClick={() => setCurrentView('home')}>
+                        ← Back
+                    </button>
+
+                    <div className="settings-panel">
+                        <div className="settings-title">⚙️ Settings</div>
+
+                        <div className="setting-row">
+                            <div className="setting-label">
+                                <span>🔊</span> Sound Effects
+                            </div>
+                            <div
+                                className={`toggle-switch ${state.soundEnabled ? 'active' : ''}`}
+                                onClick={() => updateSettings('soundEnabled', !state.soundEnabled)}
+                            />
+                        </div>
+
+                        <div className="setting-row">
+                            <div className="setting-label">
+                                <span>🎵</span> Music
+                            </div>
+                            <div
+                                className={`toggle-switch ${state.musicEnabled ? 'active' : ''}`}
+                                onClick={() => updateSettings('musicEnabled', !state.musicEnabled)}
+                            />
+                        </div>
+
+                        <div className="setting-row">
+                            <div className="setting-label">
+                                <span>📊</span> Difficulty
+                            </div>
+                            <div className="difficulty-selector">
+                                {['easy', 'medium', 'hard'].map(d => (
+                                    <button
+                                        key={d}
+                                        className={`difficulty-btn ${state.difficulty === d ? 'active' : ''}`}
+                                        onClick={() => updateSettings('difficulty', d)}
+                                    >
+                                        {d.charAt(0).toUpperCase() + d.slice(1)}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        <button className="reset-btn" onClick={() => setShowConfirm(true)}>
+                            🔄 Reset All Progress
+                        </button>
+                    </div>
+
+                    {showConfirm && (
+                        <div className="confirm-overlay">
+                            <div className="confirm-modal">
+                                <div className="confirm-title">⚠️ Reset Progress?</div>
+                                <div className="confirm-text">
+                                    This will delete all your points, completed items, and badges. Are you sure?
+                                </div>
+                                <div className="confirm-buttons">
+                                    <button className="confirm-btn cancel" onClick={() => setShowConfirm(false)}>
+                                        Cancel
+                                    </button>
+                                    <button className="confirm-btn confirm" onClick={handleReset}>
+                                        Reset
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        // Main App
+        const App = () => {
+            const [currentView, setCurrentView] = useState('home');
+            const [selectedModule, setSelectedModule] = useState('alphabet');
+
+            const renderView = () => {
+                switch (currentView) {
+                    case 'home':
+                        return <HomeDashboard setCurrentView={setCurrentView} setSelectedModule={setSelectedModule} />;
+                    case 'learn':
+                        return <LearningView module={selectedModule} setCurrentView={setCurrentView} />;
+                    case 'quiz':
+                        return <QuizView setCurrentView={setCurrentView} />;
+                    case 'settings':
+                        return <SettingsView setCurrentView={setCurrentView} />;
+                    default:
+                        return <HomeDashboard setCurrentView={setCurrentView} setSelectedModule={setSelectedModule} />;
+                }
+            };
+
+            return (
+                <AppProvider>
+                    <div className="app-container">
+                        <FloatingShapes />
+                        <Header />
+                        <Navigation currentView={currentView} setCurrentView={setCurrentView} />
+                        <main className="main-content">
+                            {renderView()}
+                        </main>
+                    </div>
+                </AppProvider>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
